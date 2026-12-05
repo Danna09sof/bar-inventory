@@ -63,7 +63,6 @@ th{color:#d5b36a}
   <p>Organiza tus bebidas, suministros y recursos del establecimiento desde un solo lugar.</p>
  </div>
 </section>
-
 <section id="productos" class="hidden">
  <h1>Productos</h1>
  <p class="subtitle">Registro de bebidas y suministros permitidos.</p>
@@ -85,7 +84,6 @@ th{color:#d5b36a}
   <div id="lista"><p class="empty">Todavía no hay productos registrados.</p></div>
  </div>
 </section>
-
 <section id="categorias" class="hidden">
  <h1>Categorías</h1>
  <p class="subtitle">Clasificación de los recursos registrados.</p>
@@ -94,7 +92,6 @@ th{color:#d5b36a}
   <p>Bebidas · Insumos · Utensilios · Otros suministros</p>
  </div>
 </section>
-
 <section id="historial" class="hidden">
  <h1>Historial</h1>
  <p class="subtitle">Consulta de registros realizados en esta sesión.</p>
@@ -158,11 +155,9 @@ function escapeHTML(s){
     <h1 style="color:#d5b36a;letter-spacing:3px;">
       BAR INVENTORY
     </h1>
-
     <p style="color:#aaa;">
       Bienvenido. Acceso de demostración
     </p>
-
     <div style="display:flex;gap:10px;margin:25px 0;">
       <button type="button" onclick="seleccionarRol('Administrador')">
         Administrador
@@ -171,16 +166,12 @@ function escapeHTML(s){
         Empleado
       </button>
     </div>
-
     <p id="rol-demo" style="color:#d5b36a;">
       Selecciona un perfil
     </p>
-
-    <input type="email" placeholder="Correo electrónico">
-
-    <input type="password" placeholder="Contraseña">
-
-    <button type="button" style="
+    <input id="email" type="email" placeholder="Correo electrónico">
+    <input id="password" type="password" placeholder="Contraseña">
+    <button id="login-btn" type="button" style="
       width:100%;
       background:#c5a45e;
       color:#111;
@@ -192,18 +183,56 @@ function escapeHTML(s){
     ">
       INICIAR SESIÓN
     </button>
-
     <p style="color:#888;font-size:12px;margin-top:25px;">
       Prototipo visual · Sin autenticación activa
     </p>
   </div>
 </section>
-
 <script>
 function seleccionarRol(rol) {
   document.getElementById("rol-demo").textContent =
     "Perfil seleccionado: " + rol;
 }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://pmxglpmseqxltacrfrgm.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_kHyhaRhChGlKygym43CITg_0EB15YaS";
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
+<script>
+document.getElementById("login-btn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const mensaje = document.getElementById("rol-demo");
+  if (!email || !password) {
+    mensaje.textContent = "Ingresa tu correo y contraseña.";
+    return;
+  }
+  mensaje.textContent = "Verificando acceso...";
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+  if (error) {
+    mensaje.textContent = "No se pudo iniciar sesión. Revisa tus datos.";
+    return;
+  }
+  const { data: perfil, error: errorPerfil } = await supabaseClient
+    .from("perfiles")
+    .select("rol")
+    .eq("user_id", data.user.id)
+    .single();
+  if (errorPerfil || !perfil) {
+    mensaje.textContent = "No se encontró el perfil del usuario.";
+    await supabaseClient.auth.signOut();
+    return;
+  }
+  mensaje.textContent = "Sesión iniciada. Rol: " + perfil.rol;
+});
 </script>
 </body>
 </html>
