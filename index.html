@@ -239,6 +239,7 @@ document.getElementById("login-btn").addEventListener("click", async () => {
     return;
   }
   document.body.classList.add("authenticated");
+  document.getElementById("login-demo").style.display = "none";
   mensaje.textContent = "Sesión iniciada. Rol: " + perfil.rol;
 });
 </script>
