@@ -138,5 +138,72 @@ function escapeHTML(s){
  return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 </script>
+<section id="login-demo" style="
+  min-height:80vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#101010;
+  padding:25px;
+">
+  <div style="
+    width:100%;
+    max-width:420px;
+    background:#1b1b1b;
+    border:1px solid #c5a45e;
+    border-radius:14px;
+    padding:35px;
+    text-align:center;
+  ">
+    <h1 style="color:#d5b36a;letter-spacing:3px;">
+      BAR INVENTORY
+    </h1>
+
+    <p style="color:#aaa;">
+      Bienvenido. Acceso de demostración
+    </p>
+
+    <div style="display:flex;gap:10px;margin:25px 0;">
+      <button type="button" onclick="seleccionarRol('Administrador')">
+        Administrador
+      </button>
+      <button type="button" onclick="seleccionarRol('Empleado')">
+        Empleado
+      </button>
+    </div>
+
+    <p id="rol-demo" style="color:#d5b36a;">
+      Selecciona un perfil
+    </p>
+
+    <input type="email" placeholder="Correo electrónico">
+
+    <input type="password" placeholder="Contraseña">
+
+    <button type="button" style="
+      width:100%;
+      background:#c5a45e;
+      color:#111;
+      padding:13px;
+      border:0;
+      border-radius:6px;
+      margin-top:15px;
+      font-weight:bold;
+    ">
+      INICIAR SESIÓN
+    </button>
+
+    <p style="color:#888;font-size:12px;margin-top:25px;">
+      Prototipo visual · Sin autenticación activa
+    </p>
+  </div>
+</section>
+
+<script>
+function seleccionarRol(rol) {
+  document.getElementById("rol-demo").textContent =
+    "Perfil seleccionado: " + rol;
+}
+</script>
 </body>
 </html>
