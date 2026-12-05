@@ -190,6 +190,7 @@ function escapeHTML(s){
     ">
       INICIAR SESIÓN
     </button>
+    <button id="registro-btn" type="button">Crear cuenta de empleado</button>
     <p style="color:#888;font-size:12px;margin-top:25px;">
       Prototipo visual · Sin autenticación activa
     </p>
@@ -224,6 +225,7 @@ document.getElementById("login-btn").addEventListener("click", async () => {
     email,
     password
   });
+  
   if (error) {
     mensaje.textContent = "No se pudo iniciar sesión. Revisa tus datos.";
     return;
@@ -241,6 +243,26 @@ document.getElementById("login-btn").addEventListener("click", async () => {
   document.body.classList.add("authenticated");
   document.getElementById("login-demo").style.display = "none";
   mensaje.textContent = "Sesión iniciada. Rol: " + perfil.rol;
+});
+  document.getElementById("registro-btn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const mensaje = document.getElementById("rol-demo");
+  if (!email || !password) {
+    mensaje.textContent = "Ingresa un correo y una contraseña.";
+    return;
+  }
+  mensaje.textContent = "Creando cuenta...";
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+  if (error) {
+    mensaje.textContent = "No se pudo crear la cuenta. Revisa los datos.";
+    return;
+  }
+  mensaje.textContent =
+    "Cuenta creada. Espera la confirmación del correo y la aprobación del administrador.";
 });
 </script>
 </body>
