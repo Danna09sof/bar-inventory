@@ -1,103 +1,142 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bar Inventory | El Señorazo VIP</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #101010;
-      color: #f5f5f5;
-      min-height: 100vh;
-    }
-
-    header {
-      padding: 28px 8%;
-      border-bottom: 1px solid #383020;
-      background: #171717;
-    }
-
-    header h1 {
-      color: #d6b46a;
-      letter-spacing: 2px;
-    }
-
-    header p {
-      color: #aaa;
-      margin-top: 8px;
-    }
-
-    main {
-      padding: 60px 8%;
-    }
-
-    .welcome {
-      margin-bottom: 35px;
-    }
-
-    .welcome h2 {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .welcome p {
-      color: #aaa;
-      line-height: 1.6;
-    }
-
-    .panel {
-      background: #1b1b1b;
-      border: 1px solid #383020;
-      border-radius: 12px;
-      padding: 25px;
-      max-width: 650px;
-    }
-
-    .panel h3 {
-      color: #d6b46a;
-      margin-bottom: 12px;
-    }
-
-    .panel p {
-      color: #bbb;
-      line-height: 1.6;
-    }
-
-    footer {
-      padding: 25px 8%;
-      color: #777;
-      border-top: 1px solid #333;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bar Inventory | El Señorazo VIP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#101010;color:#eee}
+header{height:75px;background:#191919;border-bottom:1px solid #40351e;display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+.logo{color:#d5b36a;font-size:22px;font-weight:bold;letter-spacing:2px}
+header span{color:#aaa;font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 75px)}
+aside{width:230px;background:#171717;padding:25px 15px;border-right:1px solid #333}
+aside h3{color:#d5b36a;margin:10px 12px 25px}
+nav button{width:100%;padding:14px;text-align:left;background:none;border:0;color:#bbb;border-radius:7px;cursor:pointer;font-size:14px;margin-bottom:7px}
+nav button:hover,nav button.active{background:#302817;color:#e5c77d}
+main{flex:1;padding:35px}
+h1{font-size:28px;margin-bottom:10px}
+.subtitle{color:#999;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-bottom:30px}
+.card{background:#1b1b1b;border:1px solid #383020;padding:22px;border-radius:10px}
+.card small{color:#aaa}
+.card h2{color:#d5b36a;margin-top:12px;font-size:25px}
+.section{background:#1b1b1b;border:1px solid #383020;padding:24px;border-radius:10px}
+.section h2{color:#d5b36a;margin-bottom:18px}
+input,select{background:#111;border:1px solid #444;color:white;padding:12px;border-radius:6px;width:100%;margin:8px 0}
+button.primary{background:#c5a45e;color:#171717;border:0;padding:12px 18px;border-radius:6px;cursor:pointer;font-weight:bold;margin-top:10px}
+button.primary:hover{background:#e0c47e}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #383838}
+th{color:#d5b36a}
+.hidden{display:none}
+.empty{color:#999;padding:15px 0}
+@media(max-width:650px){.layout{display:block}aside{width:100%;border-right:0;border-bottom:1px solid #333}nav{display:grid;grid-template-columns:1fr 1fr}main{padding:20px}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>BAR INVENTORY</h1>
-    <p>EL SEÑORAZO VIP</p>
-  </header>
+<header>
+ <div class="logo">BAR INVENTORY</div>
+ <span>EL SEÑORAZO VIP</span>
+</header>
+<div class="layout">
+<aside>
+ <h3>MENÚ PRINCIPAL</h3>
+ <nav>
+  <button class="active" onclick="showPage('inicio',this)">Inicio</button>
+  <button onclick="showPage('productos',this)">Productos</button>
+  <button onclick="showPage('categorias',this)">Categorías</button>
+  <button onclick="showPage('historial',this)">Historial</button>
+ </nav>
+</aside>
+<main>
+<section id="inicio">
+ <h1>Panel principal</h1>
+ <p class="subtitle">Bienvenido a tu espacio de administración.</p>
+ <div class="cards">
+  <div class="card"><small>Productos registrados</small><h2 id="total">0</h2></div>
+  <div class="card"><small>Categorías</small><h2 id="totalCat">0</h2></div>
+ </div>
+ <div class="section">
+  <h2>El Señorazo VIP</h2>
+  <p>Organiza tus bebidas, suministros y recursos del establecimiento desde un solo lugar.</p>
+ </div>
+</section>
 
-  <main>
-    <section class="welcome">
-      <h2>Bienvenido al sistema</h2>
-      <p>Una plataforma para organizar y administrar los recursos del establecimiento.</p>
-    </section>
+<section id="productos" class="hidden">
+ <h1>Productos</h1>
+ <p class="subtitle">Registro de bebidas y suministros permitidos.</p>
+ <div class="section">
+  <h2>Registrar producto</h2>
+  <input id="nombre" placeholder="Nombre del producto">
+  <select id="categoria">
+   <option value="">Seleccionar categoría</option>
+   <option>Bebidas</option>
+   <option>Insumos</option>
+   <option>Utensilios</option>
+   <option>Otros suministros</option>
+  </select>
+  <input id="unidad" placeholder="Unidad de medida (ej. unidad, paquete)">
+  <button class="primary" onclick="addProduct()">Guardar producto</button>
+ </div>
+ <div class="section" style="margin-top:20px">
+  <h2>Productos registrados</h2>
+  <div id="lista"><p class="empty">Todavía no hay productos registrados.</p></div>
+ </div>
+</section>
 
-    <section class="panel">
-      <h3>Panel de administración</h3>
-      <p>Tu espacio de trabajo está preparado. Aquí podremos incorporar herramientas para organizar equipos, utensilios, cristalería y suministros.</p>
-    </section>
-  </main>
+<section id="categorias" class="hidden">
+ <h1>Categorías</h1>
+ <p class="subtitle">Clasificación de los recursos registrados.</p>
+ <div class="section">
+  <h2>Categorías disponibles</h2>
+  <p>Bebidas · Insumos · Utensilios · Otros suministros</p>
+ </div>
+</section>
 
-  <footer>
-    © 2026 El Señorazo VIP · Bar Inventory
-  </footer>
+<section id="historial" class="hidden">
+ <h1>Historial</h1>
+ <p class="subtitle">Consulta de registros realizados en esta sesión.</p>
+ <div class="section" id="registro"><p class="empty">No hay registros todavía.</p></div>
+</section>
+</main>
+</div>
+<script>
+let products=[];
+let history=[];
+function showPage(id,button){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+function addProduct(){
+ const name=document.getElementById('nombre').value.trim();
+ const category=document.getElementById('categoria').value;
+ const unit=document.getElementById('unidad').value.trim();
+ if(!name||!category||!unit){alert('Completa todos los campos.');return;}
+ products.push({name,category,unit});
+ history.unshift('Producto registrado: '+name+' ('+category+')');
+ document.getElementById('nombre').value='';
+ document.getElementById('categoria').value='';
+ document.getElementById('unidad').value='';
+ render();
+}
+function render(){
+ document.getElementById('total').textContent=products.length;
+ document.getElementById('totalCat').textContent=new Set(products.map(p=>p.category)).size;
+ document.getElementById('lista').innerHTML=products.length?
+ '<table><tr><th>Producto</th><th>Categoría</th><th>Unidad</th></tr>'+
+ products.map(p=>'<tr><td>'+escapeHTML(p.name)+'</td><td>'+escapeHTML(p.category)+'</td><td>'+escapeHTML(p.unit)+'</td></tr>').join('')+'</table>':
+ '<p class="empty">Todavía no hay productos registrados.</p>';
+ document.getElementById('registro').innerHTML=history.length?
+ history.map(h=>'<p style="padding:10px;border-bottom:1px solid #333">'+escapeHTML(h)+'</p>').join(''):
+ '<p class="empty">No hay registros todavía.</p>';
+}
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
 </body>
 </html>
