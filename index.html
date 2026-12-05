@@ -33,6 +33,13 @@ th{color:#d5b36a}
 .hidden{display:none}
 .empty{color:#999;padding:15px 0}
 @media(max-width:650px){.layout{display:block}aside{width:100%;border-right:0;border-bottom:1px solid #333}nav{display:grid;grid-template-columns:1fr 1fr}main{padding:20px}}
+body:not(.authenticated) header,
+body:not(.authenticated) .layout {
+  display: none;
+}
+body.authenticated #login-demo {
+  display: none;
+}
 </style>
 </head>
 <body>
@@ -231,6 +238,7 @@ document.getElementById("login-btn").addEventListener("click", async () => {
     await supabaseClient.auth.signOut();
     return;
   }
+  document.body.classList.add("authenticated");
   mensaje.textContent = "Sesión iniciada. Rol: " + perfil.rol;
 });
 </script>
